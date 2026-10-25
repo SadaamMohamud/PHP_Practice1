@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Banking Account Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eeeeee;
+            margin: 20px;
+        }
+
+        .container {
+            width: 600px;
+            max-width: 95%;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: blue;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        input[type="radio"] {
+            width: auto;
+        }
+
+        fieldset {
+            margin-bottom: 20px;
+            padding: 15px;
+        }
+
+        input[type="submit"] {
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="reset"] {
+            background-color: lightgray;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Banking Account Form</h1>
+
+    <form action="process.php" method="post"
+          enctype="multipart/form-data">
+
+        <fieldset>
+            <legend>Customer Information</legend>
+
+            <label>Customer Full Name</label>
+            <input type="text" name="name" required>
+
+            <label>Account Number</label>
+            <input type="text" name="account_number" required>
+
+            <label>Gender</label><br>
+            <input type="radio" name="gender" value="Male" required>
+            Male
+
+            <input type="radio" name="gender" value="Female">
+            Female
+            <br><br>
+
+            <label>Account Type</label>
+            <select name="account_type" required>
+                <option value="">Choose Account Type</option>
+                <option value="Savings">Savings</option>
+                <option value="Current">Current</option>
+                <option value="Business">Business</option>
+            </select>
+        </fieldset>
+
+        <fieldset>
+            <legend>Transaction </legend>
+
+            <label>Opening Balance ($)</label>
+            <input type="number" name="opening_balance"
+                   min="0" step="0.01" required>
+
+            <label>Transaction Type</label><br>
+            <input type="radio" name="transaction_type"
+                   value="Deposit" required>
+            Deposit
+
+            <input type="radio" name="transaction_type"
+                   value="Withdrawal">
+            Withdrawal
+            <br><br>
+
+            <label>Transaction Amount ($)</label>
+            <input type="number" name="transaction_amount"
+                   min="0.01" step="0.01" required>
+
+            <label>Account Duration (Years)</label>
+            <input type="number" name="duration"
+                   min="0" step="1" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Identification Document</legend>
+
+            <label>Upload ID Document</label>
+            <input type="file" name="document"
+                   accept=".pdf,.jpg,.jpeg,.png" required>
+        </fieldset>
+
+        <input type="submit" name="submit"
+               value="Process Transaction">
+
+        <input type="reset" value="Reset">
+
+    </form>
+
+</div>
+
+</body>
+</html>
