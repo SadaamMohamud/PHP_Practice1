@@ -62,4 +62,7 @@ function calculateFutureBalance($balance, $rate, $years = 1) {
     return $balance + $interest;
 }
 
+
+
+
 ?>
