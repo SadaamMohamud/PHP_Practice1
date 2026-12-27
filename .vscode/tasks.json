@@ -1,0 +1,11 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Syntax and diff checks",
+			"type": "shell",
+			"command": "php -l phpsql\\config.php; php -l phpsql\\student.php; git --no-pager diff --stat -- phpsql; git --no-pager diff -- phpsql",
+			"isBackground": false
+		}
+	]
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="form-page">
+
+    <div class="container">
+
+        <h1>
+            Student Management System
+        </h1>
+
+        <form action="student.php" method="post">
+
+            <div class="group">
+                <label>
+                    Student ID (for Update, Delete, or Get One):
+                </label>
+
+                <input type="number" name="id" placeholder="Enter Student ID">
+            </div>
+
+            <div class="group">
+                <label>
+                    Full Name:
+                </label>
+
+                <input type="text" name="fullname" placeholder="Enter Full Name" required>
+            </div>
+
+            <!-- NEW - Task 1: phone -->
+            <div class="group">
+                <label>
+                    Phone:
+                </label>
+
+                <input type="text" name="phone" placeholder="Enter Phone Number">
+            </div>
+
+            <div class="last">
+                <label>
+                    Password:
+                </label>
+
+                <input type="password" name="password" placeholder="Enter Password" required>
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit" name="action" value="createdstd" class="register">
+                    Register Student
+                </button>
+
+                <button type="submit" name="action" value="updatestd" class="update">
+                    Update Student
+                </button>
+
+                <button type="submit" name="action" value="deletestd" class="delete" formnovalidate>
+                    Delete by ID
+                </button>
+
+                <button type="submit" name="action" value="getonestd" class="getone" formnovalidate>
+                    Get One Student
+                </button>
+
+                <button type="submit" name="action" value="getallstd" class="readall" formnovalidate>
+                    Read All Students
+                </button>
+
+                <!-- NEW - Task 3: find by name -->
+                <button type="submit" name="action" value="readname" class="findname" formnovalidate>
+                    Find by name
+                </button>
+
+            </div>
+
+        </form>
+
+        <h2>
+            Registered Students
+        </h2>
+
+        <iframe id="studentTable" src="table.php" title="Students table">
+        </iframe>
+
+    </div>
+
+    <script>
+        // Refresh the students table when returning to this page
+        window.addEventListener('pageshow', function() {
+            document.getElementById('studentTable').src =
+                'table.php?refresh=' + new Date().getTime();
+        });
+    </script>
+
+</body>
+</html>
